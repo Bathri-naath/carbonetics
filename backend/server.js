@@ -16,8 +16,8 @@ app.use(helmet());
 
 app.use(cors({
   origin: process.env.NODE_ENV === 'production'
-    ? ['https://yourdomain.com', 'https://www.yourdomain.com']
-    : 'http://localhost:3000',
+  ? ['https://carbonetics.vercel.app', 'https://www.carbonetics.ca']
+  : 'http://localhost:3000',
   methods: ['GET', 'POST'],
   credentials: true,
 }));
