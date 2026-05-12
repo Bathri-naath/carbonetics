@@ -95,7 +95,6 @@ function FadeSection({ children, className = '' }) {
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState(0);
-  const [prevTab, setPrevTab] = useState(0);
   const [tabVisible, setTabVisible] = useState(true);
   const [heroVisible, setHeroVisible] = useState(false);
   const tab = platformTabs[activeTab];
@@ -107,12 +106,9 @@ export default function Home() {
 
   const handleTabChange = (i) => {
     if (i === activeTab) return;
-    // Fade out
     setTabVisible(false);
     setTimeout(() => {
-      setPrevTab(activeTab);
       setActiveTab(i);
-      // Fade in
       setTabVisible(true);
     }, 300);
   };

@@ -46,12 +46,12 @@ export default function Footer() {
             <p className="font-display text-3xl sm:text-4xl font-bold text-white">Carbonetics</p>
             <div className="flex flex-wrap items-center gap-4 sm:gap-6">
               {[
-                { icon: Facebook, label: 'Facebook' },
-                { icon: Instagram, label: 'Instagram' },
-                { icon: Linkedin, label: 'Linkedin' },
-                { icon: Youtube, label: 'Youtube' },
-              ].map(({ icon: Icon, label }) => (
-                <a key={label} href="#"
+                { icon: Facebook, label: 'Facebook', href: 'https://facebook.com' },
+                { icon: Instagram, label: 'Instagram', href: 'https://instagram.com' },
+                { icon: Linkedin, label: 'Linkedin', href: 'https://linkedin.com' },
+                { icon: Youtube, label: 'Youtube', href: 'https://youtube.com' },
+              ].map(({ icon: Icon, label, href }) => (
+                <a key={label} href={href} target="_blank" rel="noreferrer"
                   className="flex items-center gap-1.5 text-white/50 hover:text-white transition-colors text-xs sm:text-sm font-body">
                   <Icon size={16} />
                   <span className="hidden sm:inline">{label}</span>

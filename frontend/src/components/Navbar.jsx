@@ -61,6 +61,7 @@ export default function Navbar() {
   useEffect(() => {
     window.addEventListener('scroll', detectSection, { passive: true });
     return () => window.removeEventListener('scroll', detectSection);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [detectSection]);
 
   useEffect(() => {
@@ -71,7 +72,7 @@ export default function Navbar() {
       detectSection();
     }, 100);
     return () => clearTimeout(timer);
-  }, [location.pathname]);
+  }, [location.pathname, detectSection]);
 
   const isTransparent = scrollY < 80;
 
